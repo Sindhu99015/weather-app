@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <div class="card">
+        <h1>🌦 Weather App</h1>
+
+        <div class="search">
+            <input type="text" id="city" placeholder="Enter city name">
+            <button onclick="getWeather()">🔍</button>
+        </div>
+
+        <div id="weatherResult" class="weather"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>  
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+        
+    then(() => console.log("Service Worker Registered"));
+}
+</script>       
+</body>
+</html>
